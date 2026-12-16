@@ -1,6 +1,6 @@
 # bwdesigngroup/ignition-docker
 
-[![8.1 Build Status](https://github.com/design-group/ignition-docker/actions/workflows/build-individual.yml/badge.svg)](https://github.com/design-group/ignition-docker/actions)
+[![8.1 Build Status](https://github.com/bw-design-group/ignition-docker/actions/workflows/build-individual.yml/badge.svg)](https://github.com/bw-design-group/ignition-docker/actions)
 [![Docker Stars](https://img.shields.io/docker/stars/bwdesigngroup/ignition-docker.svg)](https://hub.docker.com/r/bwdesigngroup/ignition-docker)
 [![Docker Pulls](https://img.shields.io/docker/pulls/bwdesigngroup/ignition-docker.svg)](https://hub.docker.com/r/bwdesigngroup/ignition-docker)
 
@@ -16,13 +16,14 @@ ___
 
 ## Getting the Docker Image
 
-If you're looking at this repository from GitHub, note that the docker image is actually `bwdesigngroup/ignition-docker`, not `design-group/ignition-docker`.
+If you're looking at this repository from GitHub, note that the docker image is actually `bwdesigngroup/ignition-docker`, not `bw-design-group/ignition-docker`.
 
 When pulling the docker image, note that using the copy link from the home page (`docker pull bwdesigngroup/ignition-docker`) will automatically pull the most recent version of Ignition configured in the image. For example `:latest` may pull version `8.1.42` as of the time of writing.
 
 ## File Access
 
 This custom build creates a symlink in the `/workdir` directory to a few of the components in Ignition's `data` directory. This allows you to easily access the files on the host system, and simplifies the necessary `.gitignore` for a project. The following items are symlinked by default, and these are the environment variables that enable them:
+
 | Symlink Path | Environment Variable |
 | --- | --- |
 | `/usr/local/bin/ignition/data/projects` | `SYMLINK_PROJECTS` |
@@ -43,6 +44,7 @@ This is a derived image of the `inductiveautomation/ignition` image. Please see 
 ### Environment Variables
 
 This image also preloads the following environment variables by default:
+
 | Environment Variable | Min-Version | Value |
 | --- | --- | --- |
 | `ACCEPT_IGNITION_EULA` | 8.1.13 | `Y` |
@@ -126,7 +128,7 @@ In order to test your features, you can use the following procedure to build and
 
 ### Requests
 
-If you have any requests for additional features, please feel free to [open an issue](https://github.com/design-group/ignition-docker/issues/new/choose) or submit a pull request.
+If you have any requests for additional features, please feel free to [open an issue](https://github.com/bw-design-group/ignition-docker/issues/new/choose) or submit a pull request.
 
 ### Shoutout
 

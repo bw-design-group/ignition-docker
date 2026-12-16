@@ -75,20 +75,23 @@ jobs:
           password: ${{ secrets.DOCKER_ACCESS_TOKEN }}
 
     - name: Build and push with retry
-      uses: nick-invision/retry@v3
-      with:
-        timeout_minutes: 10
-        max_attempts: 3
-        retry_on: error
-        command: |
-          docker buildx bake \
+      timeout-minutes: 30
+      run: |
+        for attempt in 1 2 3; do
+          if docker buildx bake \
             --file ./docker-bake.hcl \
             --set '*.args.IGNITION_VERSION=${{ inputs.base-version }}.${{ matrix.version }}' \
             --set '*.tags=bwdesigngroup/ignition-docker:${{ inputs.base-version }}.${{ matrix.version }}' \
             --set '*.cache-from=type=gha' \
             --set '*.cache-to=type=gha,mode=max' \
             ${{ inputs.push && '--push' || '' }} \
-            default
+            default; then
+            exit 0
+          fi
+          echo "Attempt $attempt failed"
+          sleep 30
+        done
+        exit 1
 
     - name: Delay between builds
       run: sleep 30
