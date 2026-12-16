@@ -23,6 +23,7 @@ When pulling the docker image, note that using the copy link from the home page 
 ## File Access
 
 This custom build creates a symlink in the `/workdir` directory to a few of the components in Ignition's `data` directory. This allows you to easily access the files on the host system, and simplifies the necessary `.gitignore` for a project. The following items are symlinked by default, and these are the environment variables that enable them:
+
 | Symlink Path | Environment Variable |
 | --- | --- |
 | `/usr/local/bin/ignition/data/projects` | `SYMLINK_PROJECTS` |
@@ -43,6 +44,7 @@ This is a derived image of the `inductiveautomation/ignition` image. Please see 
 ### Environment Variables
 
 This image also preloads the following environment variables by default:
+
 | Environment Variable | Min-Version | Value |
 | --- | --- | --- |
 | `ACCEPT_IGNITION_EULA` | 8.1.13 | `Y` |
